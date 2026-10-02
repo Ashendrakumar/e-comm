@@ -30,6 +30,7 @@ python manage.py seed_data
 python manage.py setup_roles  # optional: create staff permission groups
 npm install && npm run build  # frontend CSS -> static/css/app.css (see Static assets)
 python manage.py runserver
+python manage.py upload_media # upload the files
 ```
 
 **Site:** http://localhost:8000  
