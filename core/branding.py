@@ -3,7 +3,7 @@
 Templates get it as {{ site_name }} via core.context_processors.global_context;
 Python code calls get_site_name().
 """
-DEFAULT_SITE_NAME = 'TechZone'
+DEFAULT_SITE_NAME = 'Electronics Store'
 
 
 def get_site_name():

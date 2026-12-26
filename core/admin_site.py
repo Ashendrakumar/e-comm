@@ -18,10 +18,18 @@ class TechZoneAdminConfig(AdminConfig):
 
 
 class TechZoneAdminSite(admin.AdminSite):
-    site_header    = 'TechZone Administration'
-    site_title     = 'TechZone Admin'
+    site_header    = 'Administration'
+    site_title     = 'Admin'
     index_title    = 'Dashboard'
     index_template = 'admin/techzone_index.html'
+
+    def each_context(self, request):
+        from .branding import get_site_name
+        context = super().each_context(request)
+        name = get_site_name()
+        context['site_header'] = f'{name} Administration'
+        context['site_title'] = f'{name} Admin'
+        return context
 
     def login(self, request, extra_context=None):
         # Brute-force guard: count every POST to the login form per client IP.

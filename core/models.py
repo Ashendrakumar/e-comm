@@ -1,6 +1,8 @@
 from django.db import models
 from django.utils.text import slugify
 
+from .branding import DEFAULT_SITE_NAME
+
 
 class Brand(models.Model):
     name = models.CharField(max_length=100)
@@ -145,7 +147,7 @@ class ContactInquiry(models.Model):
 
 
 class SiteSettings(models.Model):
-    site_name = models.CharField(max_length=100, default='TechZone')
+    site_name = models.CharField(max_length=100, default=DEFAULT_SITE_NAME)
     tagline = models.CharField(max_length=200, default='Your Premium Electronics Destination')
     logo = models.ImageField(upload_to='site/', blank=True, null=True)
     favicon = models.ImageField(upload_to='site/', blank=True, null=True)

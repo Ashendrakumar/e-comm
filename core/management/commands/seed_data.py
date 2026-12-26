@@ -10,7 +10,7 @@ from blog.models import BlogCategory, BlogPost
 
 
 class Command(BaseCommand):
-    help = 'Seed TechZone with sample data'
+    help = 'Seed the store with sample data'
 
     def add_arguments(self, parser):
         parser.add_argument('--force', action='store_true',
@@ -22,16 +22,21 @@ class Command(BaseCommand):
         if not settings.DEBUG and not force:
             raise CommandError('seed_data fills the database with sample content and an admin/admin123 '
                                'login — it is for development. Pass --force to run it anyway.')
-        self.stdout.write(self.style.HTTP_INFO('\n🌱  Seeding TechZone...\n'))
-
         # ── Site Settings ──────────────────────────────────────
+        import re
+        from core.branding import DEFAULT_SITE_NAME
         s = SiteSettings.get_settings()
-        s.site_name = 'TechZone'; s.tagline = 'Your Premium Electronics Destination'
-        s.phone = '+91 98765 43210'; s.whatsapp = '919876543210'
-        s.email = 'hello@techzone.in'
-        s.address = 'Shop No. 12, Electronics Market, Ring Road, Surat, Gujarat 395003'
-        s.working_hours = 'Mon–Sat: 10am – 8pm'
-        s.meta_description = 'Shop premium electronics at TechZone.'
+        name = (s.site_name or '').strip() or DEFAULT_SITE_NAME
+        handle = re.sub(r'[^a-z0-9]', '', name.lower()) or 'store'
+        self.stdout.write(self.style.HTTP_INFO(f'\n🌱  Seeding {name}...\n'))
+        s.site_name = name
+        s.tagline = s.tagline or 'Your Premium Electronics Destination'
+        s.phone = s.phone or '+91 98765 43210'
+        s.whatsapp = s.whatsapp or '919876543210'
+        s.email = s.email or f'hello@{handle}.in'
+        s.address = s.address or 'Shop No. 12, Electronics Market, Ring Road, Surat, Gujarat 395003'
+        s.working_hours = s.working_hours or 'Mon–Sat: 10am – 8pm'
+        s.meta_description = f'Shop premium electronics at {name}.'
         s.save()
         self.stdout.write(self.style.SUCCESS('  ✓ Site settings'))
 
@@ -52,51 +57,51 @@ class Command(BaseCommand):
         cats_data = [
             {'name':'Mobiles','icon':'ti-device-mobile','color':'#2563eb','order':1,
              'description':'Explore the latest smartphones from top brands.',
-             'meta_title':'Buy Mobiles Online | TechZone',
-             'meta_description':'Shop latest smartphones at TechZone. Best prices on iPhones, Samsung, OnePlus.',
+             'meta_title':f'Buy Mobiles Online | {name}',
+             'meta_description':f'Shop latest smartphones at {name}. Best prices on iPhones, Samsung, OnePlus.',
              'subs':[('Apple iPhones','ti-brand-apple','#000000'),('Samsung Galaxy','ti-device-mobile','#1428A0'),('Budget Phones','ti-device-mobile-dollar','#16a34a'),('5G Phones','ti-antenna','#7c3aed')]},
             {'name':'Laptops','icon':'ti-device-laptop','color':'#7c3aed','order':2,
              'description':'Powerful laptops for work, study and gaming.',
-             'meta_title':'Buy Laptops Online | TechZone',
-             'meta_description':'Find the best laptops at TechZone — MacBooks, Dell, HP, Lenovo.',
+             'meta_title':f'Buy Laptops Online | {name}',
+             'meta_description':f'Find the best laptops at {name} — MacBooks, Dell, HP, Lenovo.',
              'subs':[('MacBooks','ti-brand-apple','#000000'),('Business Laptops','ti-briefcase','#1d4ed8'),('Gaming Laptops','ti-device-gamepad-2','#dc2626'),('Budget Laptops','ti-device-laptop','#16a34a')]},
             {'name':'Accessories','icon':'ti-headphones','color':'#059669','order':3,
              'description':'Cases, chargers, cables and more.',
-             'meta_title':'Mobile & Laptop Accessories | TechZone',
+             'meta_title':f'Mobile & Laptop Accessories | {name}',
              'meta_description':'Shop accessories — cases, chargers, cables and more.',
              'subs':[('Phone Cases','ti-device-mobile','#2563eb'),('Chargers & Cables','ti-plug','#f59e0b'),('Keyboards & Mice','ti-keyboard','#7c3aed')]},
             {'name':'TVs','icon':'ti-device-tv','color':'#dc2626','order':4,
              'description':'Smart TVs, OLED, QLED from top brands.',
-             'meta_title':'Buy Smart TVs | TechZone',
-             'meta_description':'Best Smart TVs at TechZone — 4K OLED, QLED from Sony, Samsung, LG.',
+             'meta_title':f'Buy Smart TVs | {name}',
+             'meta_description':f'Best Smart TVs at {name} — 4K OLED, QLED from Sony, Samsung, LG.',
              'subs':[('OLED TVs','ti-device-tv','#7c3aed'),('4K Smart TVs','ti-device-tv-old','#1d4ed8'),('Budget TVs','ti-device-tv','#16a34a')]},
             {'name':'Cameras','icon':'ti-camera','color':'#d97706','order':5,
              'description':'DSLR, mirrorless cameras from Canon, Nikon, Sony.',
-             'meta_title':'Buy Cameras | TechZone',
-             'meta_description':'Shop cameras at TechZone — DSLR, mirrorless from Canon, Nikon, Sony.',
+             'meta_title':f'Buy Cameras | {name}',
+             'meta_description':f'Shop cameras at {name} — DSLR, mirrorless from Canon, Nikon, Sony.',
              'subs':[('DSLR Cameras','ti-camera','#dc2626'),('Mirrorless','ti-camera-selfie','#2563eb'),('Action Cameras','ti-device-camera','#d97706')]},
             {'name':'Smart Watches','icon':'ti-device-watch','color':'#0891b2','order':6,
              'description':'Apple Watch, Samsung Galaxy Watch and more.',
-             'meta_title':'Buy Smart Watches | TechZone',
-             'meta_description':'Best smartwatches at TechZone.','subs':[]},
+             'meta_title':f'Buy Smart Watches | {name}',
+             'meta_description':f'Best smartwatches at {name}.','subs':[]},
             {'name':'Audio Devices','icon':'ti-speakerphone','color':'#7c3aed','order':7,
              'description':'Headphones, earbuds, speakers from JBL, Sony, Bose.',
-             'meta_title':'Buy Headphones & Speakers | TechZone',
-             'meta_description':'Premium audio at TechZone.',
+             'meta_title':f'Buy Headphones & Speakers | {name}',
+             'meta_description':f'Premium audio at {name}.',
              'subs':[('Headphones','ti-headphones','#1d4ed8'),('Earbuds & TWS','ti-headset','#7c3aed'),('Bluetooth Speakers','ti-speakerphone','#d97706')]},
             {'name':'Gaming','icon':'ti-device-gamepad-2','color':'#dc2626','order':8,
              'description':'Consoles, controllers, headsets.',
-             'meta_title':'Gaming Consoles & Accessories | TechZone',
-             'meta_description':'Shop gaming at TechZone.',
+             'meta_title':f'Gaming Consoles & Accessories | {name}',
+             'meta_description':f'Shop gaming at {name}.',
              'subs':[('Consoles','ti-device-gamepad','#1d4ed8'),('Gaming Accessories','ti-device-gamepad-2','#dc2626')]},
             {'name':'Home Appliances','icon':'ti-home','color':'#059669','order':9,
              'description':'Smart home appliances for modern living.',
-             'meta_title':'Home Appliances | TechZone',
-             'meta_description':'Shop home appliances at TechZone.','subs':[]},
+             'meta_title':f'Home Appliances | {name}',
+             'meta_description':f'Shop home appliances at {name}.','subs':[]},
             {'name':'Networking','icon':'ti-router','color':'#0891b2','order':10,
              'description':'Routers, switches, networking accessories.',
-             'meta_title':'Networking Devices | TechZone',
-             'meta_description':'Buy networking equipment at TechZone.','subs':[]},
+             'meta_title':f'Networking Devices | {name}',
+             'meta_description':f'Buy networking equipment at {name}.','subs':[]},
         ]
         for cd in cats_data:
             subs = cd.pop('subs')
@@ -334,7 +339,7 @@ class Command(BaseCommand):
                 'is_new_arrival': info['new'], 'is_active': True,
                 'short_description': info['short'], 'description': info['desc'],
                 'warranty': info['warranty'],
-                'meta_title': f'Buy {info["name"]} at Best Price | TechZone',
+                'meta_title': f'Buy {info["name"]} at Best Price | {name}',
                 'meta_description': info['short'],
             })
             if created:
@@ -363,7 +368,7 @@ class Command(BaseCommand):
 
         # ── Testimonials ────────────────────────────────────────
         testimonials = [
-            ('Amit Shah','Business Owner, Surat',5,'Bought a MacBook from TechZone. Best price and super-fast delivery. Highly recommend!'),
+            ('Amit Shah','Business Owner, Surat',5,f'Bought a MacBook from {name}. Best price and super-fast delivery. Highly recommend!'),
             ('Priya Patel','Student, Ahmedabad',5,'The team helped me choose the right laptop within my budget. Excellent service.'),
             ('Rahul Mehta','IT Professional, Vadodara',4,'Great selection and competitive pricing. Will definitely shop again.'),
             ('Sneha Joshi','Homemaker, Rajkot',5,'Bought a Samsung TV and the installation team was professional and on time.'),
@@ -375,8 +380,8 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS('  ✓ Testimonials'))
 
         # ── Social Links ────────────────────────────────────────
-        for platform, url in [('facebook','https://facebook.com/techzone'),('instagram','https://instagram.com/techzone'),
-                               ('youtube','https://youtube.com/@techzone'),('whatsapp','https://wa.me/919876543210')]:
+        for platform, url in [('facebook',f'https://facebook.com/{handle}'),('instagram',f'https://instagram.com/{handle}'),
+                               ('youtube',f'https://youtube.com/@{handle}'),('whatsapp',f'https://wa.me/{s.whatsapp}')]:
             SocialLink.objects.get_or_create(platform=platform, defaults={'url': url, 'is_active': True})
         self.stdout.write(self.style.SUCCESS('  ✓ Social links'))
 
@@ -470,7 +475,7 @@ class Command(BaseCommand):
                 'icon': sd['icon'], 'title': sd['title'], 'color': sd['color'], 'order': sd['order'],
                 'short_description': sd['short'], 'description': sd['desc'],
                 'price_info': sd['price'], 'is_featured': sd['featured'], 'is_active': True,
-                'meta_title': f"{sd['title']} | TechZone",
+                'meta_title': f"{sd['title']} | {name}",
                 'meta_description': sd['short'],
             })
             if created:
@@ -493,7 +498,7 @@ class Command(BaseCommand):
             ServingArea.objects.get_or_create(city=city, defaults={
                 'is_active': True, 'is_featured': city in featured,
                 'contact_phone': phone, 'pincodes': pin, 'address': addr,
-                'description': f'TechZone delivers electronics and provides installation, repair and warranty support across {city}. Enjoy fast doorstep delivery and trusted local service.' if city in featured else '',
+                'description': f'{name} delivers electronics and provides installation, repair and warranty support across {city}. Enjoy fast doorstep delivery and trusted local service.' if city in featured else '',
             })
         self.stdout.write(self.style.SUCCESS('  ✓ Serving areas'))
 
@@ -529,19 +534,19 @@ class Command(BaseCommand):
         # ── CMS Flat Pages (Module 6) ───────────────────────────
         flatpages = [
             ('Privacy Policy', 'privacy-policy', 'ti-lock', 1,
-             '''At TechZone, your privacy matters. This policy explains what information we collect, how we use it and the choices you have.\n\nWe collect only the information needed to process your orders, provide support and improve your experience — such as your name, contact details and order history. We never sell your personal data to third parties.\n\nYou may request access to, correction of, or deletion of your personal data at any time by contacting us.'''),
+             f'''At {name}, your privacy matters. This policy explains what information we collect, how we use it and the choices you have.\n\nWe collect only the information needed to process your orders, provide support and improve your experience — such as your name, contact details and order history. We never sell your personal data to third parties.\n\nYou may request access to, correction of, or deletion of your personal data at any time by contacting us.'''),
             ('Terms of Service', 'terms-of-service', 'ti-file-text', 2,
-             '''By using the TechZone website and services, you agree to these terms.\n\nAll product information, pricing and availability are subject to change without notice. We strive for accuracy but are not liable for typographical errors.\n\nOrders are subject to acceptance and availability. Warranty terms are governed by the respective manufacturers.'''),
+             f'''By using the {name} website and services, you agree to these terms.\n\nAll product information, pricing and availability are subject to change without notice. We strive for accuracy but are not liable for typographical errors.\n\nOrders are subject to acceptance and availability. Warranty terms are governed by the respective manufacturers.'''),
             ('Shipping & Returns', 'shipping-returns', 'ti-truck-return', 3,
              '''We offer fast, insured shipping across Gujarat and beyond. Orders above ₹999 ship free.\n\nReturns are accepted within 7 days of delivery for products in original, unused condition with all packaging and accessories. Refunds are processed to the original payment method within 5–7 business days of inspection.\n\nCertain items such as opened software and personal-care electronics are non-returnable for hygiene reasons.'''),
             ('Warranty Policy', 'warranty-policy', 'ti-shield-check', 4,
-             '''Every product sold by TechZone carries the official manufacturer warranty. Warranty duration varies by product and brand and is listed on each product page.\n\nTo make a claim, retain your TechZone invoice and contact our support team — we coordinate the entire process with the manufacturer on your behalf.\n\nExtended warranty plans are available for purchase on eligible products.'''),
+             f'''Every product sold by {name} carries the official manufacturer warranty. Warranty duration varies by product and brand and is listed on each product page.\n\nTo make a claim, retain your {name} invoice and contact our support team — we coordinate the entire process with the manufacturer on your behalf.\n\nExtended warranty plans are available for purchase on eligible products.'''),
         ]
         for title, slug, icon, order, content in flatpages:
             FlatPage.objects.get_or_create(slug=slug, defaults={
                 'title': title, 'icon': icon, 'order': order, 'content': content,
                 'show_in_footer': True, 'is_active': True,
-                'meta_title': f'{title} | TechZone',
+                'meta_title': f'{title} | {name}',
                 'meta_description': content[:160],
             })
         self.stdout.write(self.style.SUCCESS('  ✓ CMS flat pages'))
@@ -565,7 +570,7 @@ class Command(BaseCommand):
             ('Buying Guides', 'How to Choose the Right Laptop in 2026',
              'From processor and RAM to display and battery, here is everything you need to know before buying your next laptop.',
              ['laptops','buying-guide','2026'], True,
-             '''Choosing a laptop can feel overwhelming with so many options. Let's break it down into what actually matters.\n\nFirst, decide your use case. For everyday tasks and browsing, an Intel Core i5 or equivalent with 8GB RAM and a 512GB SSD is plenty. For creative work or gaming, look at a Core i7/i9 with a dedicated GPU and 16GB+ RAM.\n\nDisplay quality matters more than people think — a Full HD IPS panel is the minimum, while OLED offers stunning colour for creators. Finally, balance battery life against performance: ultrabooks last all day, while powerful machines trade battery for speed.\n\nVisit any TechZone store for a free consultation and hands-on demo before you decide.'''),
+             f'''Choosing a laptop can feel overwhelming with so many options. Let's break it down into what actually matters.\n\nFirst, decide your use case. For everyday tasks and browsing, an Intel Core i5 or equivalent with 8GB RAM and a 512GB SSD is plenty. For creative work or gaming, look at a Core i7/i9 with a dedicated GPU and 16GB+ RAM.\n\nDisplay quality matters more than people think — a Full HD IPS panel is the minimum, while OLED offers stunning colour for creators. Finally, balance battery life against performance: ultrabooks last all day, while powerful machines trade battery for speed.\n\nVisit any {name} store for a free consultation and hands-on demo before you decide.'''),
             ('Reviews', 'iPhone 15 Pro Max Review: Titanium Done Right',
              'We spent two weeks with the iPhone 15 Pro Max. Here is our honest take on the camera, performance and battery.',
              ['apple','iphone','review'], True,
@@ -588,7 +593,7 @@ class Command(BaseCommand):
                 'category': cat_objs.get(cat_name), 'author': admin_user,
                 'excerpt': excerpt, 'content': content,
                 'status': 'published', 'is_featured': featured_flag,
-                'meta_title': f'{title} | TechZone Blog',
+                'meta_title': f'{title} | {name} Blog',
                 'meta_description': excerpt,
             })
             if created and tags:
@@ -600,7 +605,7 @@ class Command(BaseCommand):
         if not settings.DEBUG:
             self.stdout.write('  ℹ  Skipped admin/admin123 (DEBUG is off) — use createsuperuser')
         elif not User.objects.filter(username='admin').exists():
-            User.objects.create_superuser('admin','admin@techzone.com','admin123')
+            User.objects.create_superuser('admin','admin@example.com','admin123')
             self.stdout.write(self.style.SUCCESS('  ✓ Admin user  →  admin / admin123'))
         else:
             self.stdout.write('  ℹ  Admin user already exists')
