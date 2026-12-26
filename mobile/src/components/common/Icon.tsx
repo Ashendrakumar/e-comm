@@ -28,8 +28,8 @@ export function Icon({
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {(known[key] ?? known['circle-check']).map((d) => (
-        <Path key={d} d={d} />
+      {(known[key] ?? known['circle-check']).map((d, i) => (
+        <Path key={`${d}-${i}`} d={d} />
       ))}
     </Svg>
   );
