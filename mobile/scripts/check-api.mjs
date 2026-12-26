@@ -1,4 +1,4 @@
-// Checks that an address is a TechZone store the app can use. It only reads public endpoints.
+// Checks that an address is a store the app can use. It only reads public endpoints.
 // Usage: npm run check:api -- https://your-store.example.com
 const input = (process.argv[2] ?? '').trim().replace(/\/+$/, '');
 if (!/^https?:\/\//.test(input)) {

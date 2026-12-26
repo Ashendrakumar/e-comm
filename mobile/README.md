@@ -1,6 +1,6 @@
-# TechZone mobile app
+# Store mobile app
 
-The customer app for the TechZone electronics store, for iPhone and Android. Built with Expo SDK 58, React Native 0.88 and TypeScript.
+The customer app for the electronics store, for iPhone and Android. Built with Expo SDK 58, React Native 0.88 and TypeScript.
 It uses all 54 endpoints in the store's `docs/MOBILE_API.md`.
 
 ## Run it on a phone

@@ -1,7 +1,8 @@
-import { useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useSyncExternalStore, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { activity, isSample } from '@/api/client';
 import { ENDPOINTS } from '@/api/endpoints';
+import { useApp } from '@/state/AppProvider';
 import { radius, useTheme } from '@/theme';
 import { AppText, Icon } from '@/components/common';
 import { FrameWidth } from './frame';
@@ -10,6 +11,11 @@ import { FrameWidth } from './frame';
 export function Stage({ children }: { children: ReactNode }) {
   const { c, dark } = useTheme();
   const { width, height } = useWindowDimensions();
+  const { config } = useApp();
+  const storeName = config?.store.name?.trim() || 'Store';
+  useEffect(() => {
+    if (typeof document !== 'undefined') document.title = `${storeName} app`;
+  }, [storeName]);
   if (width < 640)
     return (
       <FrameWidth.Provider value={width}>
@@ -52,12 +58,14 @@ export function Stage({ children }: { children: ReactNode }) {
 
 function Requests({ height, width }: { height: number; width: number }) {
   const { log, hit } = useSyncExternalStore(activity.subscribe, activity.get);
+  const { config } = useApp();
+  const storeName = config?.store.name?.trim() || 'Store';
   if (width < 200) return null;
   return (
     <View style={{ width, height, justifyContent: 'center' }}>
       <View style={{ maxHeight: height, gap: 14, paddingVertical: 12 }}>
         <AppText v="display" color="#fff">
-          TechZone app
+          {storeName} app
         </AppText>
         <AppText color="#cfe9e5">
           Tap through the phone.{' '}

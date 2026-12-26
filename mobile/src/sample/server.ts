@@ -583,7 +583,7 @@ const postCard = (p: (typeof db.posts)[number]): A.BlogPost => {
     slug: p.slug,
     category: c?.name ?? null,
     category_slug: c?.slug ?? null,
-    author: 'TechZone',
+    author: `${db.store.name} Team`,
     featured_image: null,
     excerpt: p.excerpt,
     is_featured: p.is_featured,

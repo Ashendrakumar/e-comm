@@ -5,12 +5,12 @@ import { AppProvider } from '@/state/AppProvider';
 
 export default function App() {
   return (
-    <Stage>
-      <SafeAreaProvider>
-        <AppProvider>
+    <SafeAreaProvider>
+      <AppProvider>
+        <Stage>
           <RootNavigator />
-        </AppProvider>
-      </SafeAreaProvider>
-    </Stage>
+        </Stage>
+      </AppProvider>
+    </SafeAreaProvider>
   );
 }

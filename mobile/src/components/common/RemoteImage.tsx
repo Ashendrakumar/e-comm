@@ -1,4 +1,4 @@
-import { Image, StyleProp, ViewStyle } from 'react-native';
+import { Image, ImageStyle, StyleProp } from 'react-native';
 
 export function RemoteImage({
   uri,
@@ -7,9 +7,9 @@ export function RemoteImage({
   alt,
 }: {
   uri: string;
-  style: StyleProp<ViewStyle>;
+  style?: StyleProp<ImageStyle>;
   fit?: 'cover' | 'contain';
   alt?: string;
 }) {
-  return <Image source={{ uri }} accessibilityLabel={alt} resizeMode={fit} style={style as object} />;
+  return <Image source={{ uri }} accessibilityLabel={alt} resizeMode={fit} style={style} />;
 }
