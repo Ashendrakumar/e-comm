@@ -1,0 +1,5 @@
+node_modules
+.expo
+preview/dist
+src/sample/catalog.json
+src/components/common/iconPaths.json

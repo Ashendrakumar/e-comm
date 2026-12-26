@@ -1,0 +1,34 @@
+import { NativeStackNavigationProp, NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useNavigation } from '@react-navigation/native';
+import { ProductFilters } from '@/api/endpoints';
+
+export type Routes = {
+  Tabs: { screen: 'Home' | 'Shop' | 'Services' | 'Saved' | 'Account' } | undefined;
+  Products: { title: string; filters: ProductFilters };
+  Product: { slug: string };
+  Reviews: { slug: string; name: string };
+  WriteReview: { slug: string; name: string };
+  Enquiry: { kind: 'product' | 'service'; slug: string; name: string; note?: string };
+  Search: undefined;
+  Compare: undefined;
+  Brands: undefined;
+  Service: { slug: string };
+  Areas: undefined;
+  Area: { slug: string };
+  Testimonials: undefined;
+  Offer: { id: number };
+  Faqs: undefined;
+  Page: { slug: string; title: string };
+  Contact: undefined;
+  Blog: { tag?: string } | undefined;
+  Post: { slug: string };
+  Login: undefined;
+  Register: undefined;
+  Reset: { uid?: string; token?: string } | undefined;
+  Profile: undefined;
+  Password: undefined;
+  DeleteAccount: undefined;
+  MyReviews: undefined;
+};
+export type ScreenProps<K extends keyof Routes> = NativeStackScreenProps<Routes, K>;
+export const useAppNavigation = () => useNavigation<NativeStackNavigationProp<Routes>>();
